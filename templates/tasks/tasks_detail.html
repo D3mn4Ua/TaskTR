@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{{ task.title }}
+
+{% block content %}
+
+<div class="task-card">
+    <h1>{{ task.title }}</h1>
+
+    <p>
+        <strong>Опис:</strong><br>
+        {{ task.description }}
+    </p>
+
+    <p>
+        <strong>Статус:</strong>
+        {{ task.status }}
+    </p>
+
+    <a href="{% url 'tasks-list' %}" class="btn">
+        ← Назад
+    </a>
+</div>
+
+{% endblock %}

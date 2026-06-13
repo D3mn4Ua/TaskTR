@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+<h1>Список завдань</h1>
+
+{% block content %}
+
+<h1>Список завдань</h1>
+
+<ul class="task-list">
+    {% for task in tasks %}
+        <li>
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <p>Статус: {{ task.status }}</p>
+          
+            <a href="{% url 'tasks-detail' task.pk %}" class="btn">
+                Детальніше
+            </a>
+        </li>
+    {% empty %}
+        <li>Завдань поки немає.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
