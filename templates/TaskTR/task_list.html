@@ -13,8 +13,11 @@
             <p>{{ task.description }}</p>
             <p>Статус: {{ task.status }}</p>
           
-            <a href="{% url 'tasks-detail' task.pk %}" class="btn">
+            <a href="{% url 'task-detail' task.pk %}" class="btn">
                 Детальніше
+            </a>
+            <a href="{% url 'task-update' task.pk %}" class="btn">
+                Змінити
             </a>
         </li>
     {% empty %}
