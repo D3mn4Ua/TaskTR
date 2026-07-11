@@ -15,8 +15,16 @@
         <h2>Task Manager</h2>
 
         <nav>
+            {% if user.is_authenticated %}
+              <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn"> Вийти </button>
+              </form>
+            {% endif %}
+            <a href="{% url 'login' %}"> Залогінитись</a>
             <a href="{% url 'task-list' %}">Головна</a>
             <a href="#">Додати завдання</a>
+            
         </nav>
     </div>
 </header>

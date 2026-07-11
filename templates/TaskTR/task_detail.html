@@ -17,6 +17,51 @@
         {{ task.status }}
     </p>
 
+<div class="comments-section">
+    <h2>Коментарі</h2>
+
+    {% for comment in task.comments.all %}
+        <div class="comment-card">
+            <p class="comment-content">
+                {{ comment.content }}
+            </p>
+    {% if comment.media %}
+        <div>
+            {% with url=comment.media.url|lower %}
+                {% if ".jpg" in url or ".jpeg" in url or ".png" in url or ".webp" in url or ".gif" in url %}
+                    <img src="{{ comment.media.url }}" alt="Image" style="max-width: 1000px;">
+                {% elif ".mp4" in url or ".webm" in url or ".mov" in url %}
+                    <video controls>
+                        <source src="{{ comment.media.url }}">
+                        Your browser does not support the video tag.
+                    </video>
+                {% else %}
+                    <a href="{{ comment.media.url }}">Download file</a>
+                {% endif %}
+            {% endwith %}
+        </div>
+    {% endif %}
+
+            <div class="comment-info">
+                <span>{{ comment.author.username }}</span>
+                <span>{{ comment.created_at }}</span>
+            </div>
+            <a href="{% url 'comment-edit' comment.pk %}"
+        </div>
+
+
+    {% empty %}
+        <div class="comment-empty">
+            Коментарів поки немає.
+        </div>
+    {% endfor %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ comment_form.as_p }}
+      <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+
     <a href="{% url 'task-list' %}" class="btn">
         ← Назад
     </a>
