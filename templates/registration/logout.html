@@ -1,6 +1,0 @@
-<h2> Ви впевнені що хочете покинути обліковий запис? </h2>
-<form action="{% url 'logout' %}" method="post">
-  {% csrf_token %}
-  <button type="submit" class="btn"> Так, вийти. </button>
-  <a href="{% url 'task-list' %}"> Ні, повернутися. </a>
-</form>
