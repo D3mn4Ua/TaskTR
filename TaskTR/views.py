@@ -1,10 +1,11 @@
 from django.shortcuts import render, redirect
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.forms import UserCreationForm
 from django.urls import reverse_lazy
-from .forms import TaskForm, CommentForm
+from .forms import TaskForm, CommentForm, CustomUserCreationForm
 from .mixins import UserIsOwnerMixin
-from .models import Task, Comment
+from .models import *
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 class TaskListView(ListView):
@@ -72,3 +73,12 @@ class BasicLoginView(LoginView):
 class BasicLogoutView(LogoutView):
     def get_success_url(self):
         return reverse_lazy('task-list')
+
+class BasicRegistrationView(CreateView):
+    model = User
+    form_class = CustomUserCreationForm
+    success_url = reverse_lazy('login')
+    template_name = 'registration/registration.html'
+
+    def form_valid(self, form):
+        return super().form_valid(form)

@@ -21,9 +21,10 @@
                 <button type="submit" class="btn"> Вийти </button>
               </form>
             {% endif %}
-            <a href="{% url 'login' %}"> Залогінитись</a>
-            <a href="{% url 'task-list' %}">Головна</a>
-            <a href="#">Додати завдання</a>
+
+            <a href="{% url 'login' %}" class="btn2"> Увійти</a>
+            <a href="{% url 'task-list' %}" class="btn2">Головна</a>
+            <a href="{% url 'task-create' %}" class="btn2">Додати завдання</a>
             
         </nav>
     </div>
